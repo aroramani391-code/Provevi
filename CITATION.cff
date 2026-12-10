@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the ProvEvi paper."
 title: "ProvEvi: Provenance-Aware Evidential Fusion for Calibrated and Localizable Multi-Modal Malware Detection and Classification"
 type: software
-version: 0.1.0-illustrative
+version: 0.1.0
 date-released: "2026-12-10"
 authors:
   - family-names: "Arora"
