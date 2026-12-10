@@ -1,0 +1,28 @@
+experiment:
+  name: ablations
+  protocol: temporal
+  dataset: bodmas_temporal
+
+variants:
+  - id: full
+    overrides: {}
+  - id: no_provenance_alignment
+    overrides: { contrastive.lambda1: 0.0 }
+  - id: no_contrastive_invariance
+    overrides: { contrastive.lambda2: 0.0 }
+  - id: dempster_instead_of_cautious
+    overrides: { model.fusion.within_region.rule: dempster }
+  - id: yager_instead_of_cautious
+    overrides: { model.fusion.within_region.rule: yager }
+  - id: mlp_reliability
+    overrides: { reliability.link: mlp }
+  - id: no_uncovered_region_evidence
+    overrides: { features.byte_image.uncovered.enabled: false }
+  - id: no_span_consistency
+    overrides: { recovery.secondary: none }
+  - id: statistics_only_11d
+    overrides: { features.graph_features.node_features.instruction_embedding: null }
+
+report:
+  single_factor: true
+  save_run_diff: true

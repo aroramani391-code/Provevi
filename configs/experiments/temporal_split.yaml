@@ -1,0 +1,16 @@
+experiment:
+  name: temporal_split
+  protocol: temporal
+  datasets: [bodmas_temporal]
+  include_shortcut_baseline: true
+  include_mbazaar_2025: true
+
+metrics:
+  classification: [accuracy, precision, recall, f1, auc_over_time_6m]
+  calibration:    [ece, nll, brier, aurc]
+  conformal:
+    report_coverage_at: [0.80, 0.90, 0.95]
+    temporal_is_empirical: true
+  confidence_interval: {method: bootstrap, resamples: 1000, level: 0.95}
+  paired_test: {against: dsmalconv, type: t_test, bonferroni_over: 3}
+  effect_size: cohens_d

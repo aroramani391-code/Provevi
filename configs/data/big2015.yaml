@@ -1,0 +1,21 @@
+dataset:
+  name: big2015
+  split_protocol: random
+  source_dir: ${paths.raw}/big2015
+  manifest: ${paths.manifests}/sha256/big2015.sha256
+  label_file: ${paths.manifests}/splits/big2015_labels.jsonl
+
+classes_illustrative:
+  - Ramnit
+  - Lollipop
+  - Kelihos_v3
+  - Vundo
+  - Simda
+  - Tracur
+  - Kelihos_v1
+  - Obfuscator.ACY
+  - Gatak
+
+split:
+  ratios: {train: 0.70, validation: 0.15, test: 0.15}
+  stratify_by: label

@@ -1,0 +1,15 @@
+byte_encoder:
+  # NOTE: exact CNN depth/kernel/activation pending author confirmation.
+  # Values below are illustrative defaults consistent with the manuscript.
+  type: cnn
+  input_channels: 1
+  output_dim: 128
+  layers:
+    - { type: conv2d, out_channels: 32,  kernel: 3, stride: 1, padding: 1, activation: gelu }
+    - { type: conv2d, out_channels: 64,  kernel: 3, stride: 2, padding: 1, activation: gelu }
+    - { type: conv2d, out_channels: 128, kernel: 3, stride: 2, padding: 1, activation: gelu }
+    - { type: conv2d, out_channels: 128, kernel: 3, stride: 2, padding: 1, activation: gelu }
+    - { type: adaptive_avg_pool2d, output_size: 1 }
+    - { type: linear, out_features: 128 }
+  dropout: 0.1
+  norm: layernorm

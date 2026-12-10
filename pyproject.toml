@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "provevi"
+version = "0.1.0-illustrative"
+description = "Provenance-aware evidential fusion for multi-modal malware detection (illustrative scaffold)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Mani Arora",       email = "aroramani391@gmail.com" },
+  { name = "Anuj Kumar Gupta", email = "anujgupta@cgc.ac.in" },
+]
+keywords = ["malware", "cfg", "provenance", "evidential-fusion", "conformal-prediction"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage      = "https://github.com/<org>/provevi"
+Documentation = "https://github.com/<org>/provevi/tree/main/docs"
+Issues        = "https://github.com/<org>/provevi/issues"
+
+[project.scripts]
+provevi = "provevi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+provevi = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["notebooks", "data", "artifacts", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF"]
+ignore = ["E501"]  # line length — enforced by formatter
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+packages = ["provevi"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers"
+markers = [
+  "unit: fast unit tests (default)",
+  "integration: pipeline integration tests, may require tools",
+  "regression: regression tests against golden files",
+  "gpu: requires a CUDA GPU",
+]

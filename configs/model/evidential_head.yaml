@@ -1,0 +1,6 @@
+evidential_head:
+  per_view_heads: 2        # byte and graph
+  n_classes: 2             # malware / benign (binary); increase for family tasks
+  evidence_activation: softmax
+  u_min: 0.30
+  dirichlet_prior: 1.0

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the ProvEvi paper."
+title: "ProvEvi: Provenance-Aware Evidential Fusion for Calibrated and Localizable Multi-Modal Malware Detection and Classification"
+type: software
+version: 0.1.0-illustrative
+date-released: "2026-12-10"
+authors:
+  - family-names: "Arora"
+    given-names: "Mani"
+    affiliation: "I. K. Gujral Punjab Technical University, Kapurthala, Jalandhar 144603, Punjab, India"
+    email: aroramani391@gmail.com
+  - family-names: "Gupta"
+    given-names: "Anuj Kumar"
+    affiliation: "CGC College of Engineering, Chandigarh Group of Colleges, Landran 140307, Punjab, India"
+    email: anujgupta@cgc.ac.in
+preferred-citation:
+  type: article
+  title: "ProvEvi: Provenance-Aware Evidential Fusion for Calibrated and Localizable Multi-Modal Malware Detection and Classification"
+  authors:
+    - family-names: "Arora"
+      given-names: "Mani"
+    - family-names: "Gupta"
+      given-names: "Anuj Kumar"
+  journal: "Pattern Analysis and Applications"
+  year: 2026
+  doi: "10.0000/paa.provevi"   # placeholder — replace upon acceptance
+repository-code: "https://github.com/<org>/provevi"
+license: MIT
+keywords:
+  - malware detection
+  - multi-modal analysis
+  - control flow graph
+  - binary visualization
+  - provenance mapping
+  - evidential fusion
+  - uncertainty quantification

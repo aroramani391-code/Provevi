@@ -1,0 +1,12 @@
+experiment:
+  name: family_holdout
+  protocol: family_holdout
+  datasets: [motif_family_holdout]
+
+metrics:
+  classification: [accuracy, macro_f1]
+  calibration:    [ece, nll, brier]
+  selective_accuracy_at_abstention: [0.0, 0.10]
+  confidence_interval: {method: bootstrap, resamples: 1000, level: 0.95}
+  paired_test: {against: dsmalconv, type: t_test, bonferroni_over: 3}
+  effect_size: cohens_d

@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  provevi:
+    build:
+      context: ../..
+      dockerfile: environment/docker/Dockerfile
+    image: provevi:illustrative
+    container_name: provevi
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - GHIDRA_INSTALL_DIR=/opt/ghidra_11.3.1
+      - R2_BIN=/usr/local/bin/radare2
+      - PYTHONPATH=/workspace/provevi/src
+    volumes:
+      - ../../:/workspace/provevi
+      - ${HOST_DATA_ROOT:-./_host_data}:/data:ro
+      - ${HOST_GHIDRA_DIR:-./_host_ghidra}:/opt/ghidra_11.3.1:ro
+    working_dir: /workspace/provevi
+    # NOTE: network_mode defaults to the project's default network. For a true
+    # air-gapped run, use `network_mode: none` after the image is built.
+    command: ["python", "-m", "provevi.cli", "doctor"]

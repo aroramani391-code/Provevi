@@ -1,0 +1,10 @@
+graph_encoder:
+  type: gin
+  n_layers: 4
+  hidden_dim: 128
+  output_dim: 128
+  dropout: 0.1
+  mlp_hidden: 256
+  activation: gelu
+  pooling: concat_mean_max
+  edge_type_embedding_dim: 16

@@ -1,0 +1,11 @@
+experiment:
+  name: random_split
+  protocol: random
+  datasets: [bodmas_random, sorel_300k, big2015]
+  include_shortcut_baseline: true
+
+metrics:
+  classification: [accuracy, precision, recall, f1, roc_auc, tpr_at_fpr_1pct, tpr_at_fpr_0_1pct]
+  confidence_interval: {method: bootstrap, resamples: 1000, level: 0.95}
+  paired_test: {against: dsmalconv, type: t_test, bonferroni_over: 3}
+  effect_size: cohens_d

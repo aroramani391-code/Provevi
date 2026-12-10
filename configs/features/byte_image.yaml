@@ -1,0 +1,8 @@
+byte_image:
+  raster_width_W: 512
+  raster_phase_preserved: true
+  padding: zero
+  dtype: uint8
+  region_patch:
+    include_boundary_rows: true
+    boundary_row_bytes: 64

@@ -1,0 +1,72 @@
+# ProvEvi default configuration (illustrative; values match manuscript Appendix B).
+# Override any key via experiment-specific configs or CLI --overrides.
+
+project:
+  name: provevi
+  version: "0.1.0-illustrative"
+
+paths:
+  data_root: data/
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  manifests: data/manifests
+  artifacts: artifacts/
+  experiments: experiments/
+  reports: reports/
+
+seeds: [13, 97, 271, 1033, 2029]
+
+logging:
+  level: INFO
+  json: true
+  run_card: true
+
+features:
+  raster_width_W: 512
+  instruction_normalization: configs/features/instruction_normalization.yaml
+  graph_features: configs/features/graph_features.yaml
+  byte_image:    configs/features/byte_image.yaml
+
+model:
+  byte_encoder:     configs/model/byte_encoder.yaml
+  graph_encoder:    configs/model/graph_encoder.yaml
+  alignment:       configs/model/alignment.yaml
+  evidential_head: configs/model/evidential_head.yaml
+  fusion:          configs/model/fusion.yaml
+  embedding_dim: 128
+  u_min: 0.30
+
+reliability:
+  gamma_0: -4.18
+  gamma_1: 7.63
+  fit_region_count: 1420000
+  freeze_after_fit: true
+
+training:
+  optimizer: adam
+  learning_rate: 1.0e-4
+  weight_decay: 5.0e-4
+  batch_size: 128
+  max_epochs: 30
+  patience: 10
+  mixed_precision: bf16
+  encoder_freeze_epochs: 5
+  encoder_unfreeze_lr: 1.0e-5
+
+contrastive:
+  temperature: 0.07
+  lambda1: 0.5
+  lambda2: 0.3
+  lambda3: 0.1
+
+conformal:
+  n_cal: 5000
+  nominal_alpha: [0.20, 0.10, 0.05]
+  rolling_monthly_samples: 500
+
+recovery:
+  primary: ghidra
+  secondary: radare2
+  workers: 4
+  log_dir: artifacts/provenance_audits

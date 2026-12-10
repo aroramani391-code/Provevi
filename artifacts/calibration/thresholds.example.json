@@ -1,0 +1,20 @@
+{
+  "_comment": "Illustrative conformal thresholds — replace with values produced by scripts/09_fit_calibration.py.",
+  "random_split": {
+    "bodmas":    { "alpha_0.20": 0.3184, "alpha_0.10": 0.4127, "alpha_0.05": 0.5201 },
+    "sorel20m":  { "alpha_0.20": 0.3072, "alpha_0.10": 0.4015, "alpha_0.05": 0.5118 },
+    "big2015":   { "alpha_0.20": 0.3291, "alpha_0.10": 0.4288, "alpha_0.05": 0.5395 }
+  },
+  "temporal_split": {
+    "bodmas_temporal": {
+      "alpha_0.20": 0.3348, "alpha_0.10": 0.4482, "alpha_0.05": 0.5632,
+      "note": "temporal coverage is empirical; exchangeability does not hold under drift"
+    }
+  },
+  "metadata": {
+    "n_cal": 5000,
+    "method": "split_conformal",
+    "fitted_on": "last_30_days_before_cut",
+    "reliability_link": { "gamma_0": -4.18, "gamma_1": 7.63 }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_comment": "Illustrative synthetic CFG with one function and four basic blocks.",
+  "sample_id": "synthetic-001",
+  "file_size": 4096,
+  "functions": [
+    {"function_id": "f0", "start_offset": 0, "end_offset": 4096}
+  ],
+  "blocks": [
+    {"block_id": "b0", "function_id": "f0", "start_offset":   0, "end_offset":  128,
+     "instructions": [{"mnemonic": "mov"}, {"mnemonic": "call"}]},
+    {"block_id": "b1", "function_id": "f0", "start_offset": 128, "end_offset":  256,
+     "instructions": [{"mnemonic": "add"}, {"mnemonic": "jmp"}]},
+    {"block_id": "b2", "function_id": "f0", "start_offset": 256, "end_offset":  512,
+     "instructions": [{"mnemonic": "xor"}, {"mnemonic": "jne"}]},
+    {"block_id": "b3", "function_id": "f0", "start_offset": 512, "end_offset": 1024,
+     "instructions": [{"mnemonic": "mov"}, {"mnemonic": "ret"}]}
+  ],
+  "edges": [
+    {"src_block_id": "b0", "dst_block_id": "b1", "edge_type": "ft"},
+    {"src_block_id": "b1", "dst_block_id": "b2", "edge_type": "br"},
+    {"src_block_id": "b2", "dst_block_id": "b3", "edge_type": "ft"},
+    {"src_block_id": "b2", "dst_block_id": "b1", "edge_type": "br"}
+  ]
+}

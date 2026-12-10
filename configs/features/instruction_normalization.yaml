@@ -1,0 +1,18 @@
+instruction_normalization:
+  mnemonic: preserve
+  registers:
+    class_tokens:
+      "8":  REG8
+      "16": REG16
+      "32": REG32
+      "64": REG64
+      xmm:  XMM
+  immediates:
+    buckets:
+      - { max: 0,       token: IMM_ZERO }
+      - { max: 1,       token: IMM_ONE }
+      - { max: 255,     token: IMM_SMALL }    # < 0x100
+      - { max: null,    token: IMM_LARGE }    # >= 0x100
+  absolute_addresses: MEM
+  branch_targets: region_relative_offset
+  call_targets:   region_relative_offset

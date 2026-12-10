@@ -1,0 +1,21 @@
+transform_pool:
+  name: test
+  seeds: [1001, 1200]   # disjoint from train_pool
+  edit_classes:
+    - section_injection
+    - slack_space_padding
+    - dead_code_insertion
+    - import_table_rewrite
+    - normalized_semantic_nop
+    - packer_rewrap
+  external_transformations:
+    - gamma_optimized_section_injection
+    - upx_pack
+    - themida_pack
+    - wild_packed_bodmas_post_cut
+  budgets_kb: [2, 8, 32, 128, 512]
+  diff_tool:
+    name: diff_match_patch
+    version: "20230430"
+    mode: byte
+    minimum_match_k: 64

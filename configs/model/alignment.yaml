@@ -1,0 +1,6 @@
+alignment:
+  temperature: 0.07
+  in_file_negative_share_cap: 0.5
+  near_duplicate_downweight: 0.25
+  near_duplicate_hash_threshold: 0.9
+  batch_negative_count: 256

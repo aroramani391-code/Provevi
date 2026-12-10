@@ -1,0 +1,19 @@
+# Illustrative MOTIF family hold-out list.
+# 136 of 454 families; one family per line.
+# Replace with the authoritative list from the paper's supplementary material.
+emotet
+trickbot
+qakbot
+icedid
+cobalt_strike
+bazarloader
+dridex
+ursnif
+njrat
+remcos
+agent_tesla
+nanocore
+asyncrat
+raccoon_stealer
+redline_stealer
+# ... (illustrative truncation; the real file contains 136 entries)

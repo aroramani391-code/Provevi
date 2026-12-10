@@ -1,0 +1,57 @@
+# External-tool versions pinned by the manuscript (Appendix B / Section 4.2).
+# Driven by versions.yaml so recovery adapters can assert at startup.
+
+python: "3.11"
+torch: "2.4.1+cu121"
+cuda: "12.1"
+torch_geometric: "2.6.1"
+sklearn: "1.5.2"
+networkx: "3.3"
+
+disassemblers:
+  primary:
+    name: ghidra
+    version: "11.3.1"
+    binary_env: GHIDRA_INSTALL_DIR
+    options:
+      analyzers:
+        - "Decompiler Parameter ID"
+      disabled:
+        - "Aggressive Instruction Finder"
+        - "Non-Returning Functions (Discovered)"
+  secondary:
+    name: radare2
+    version: "5.9.8"
+    binary_env: R2_BIN
+    options:
+      analysis_level: aaa
+      extra_flags:
+        - "anal.jmp.ref=true"
+        - "anal.hasnext=true"
+
+library_stripping:
+  ghidra_fid_databases:
+    - vs2012_x86
+    - vs2012_x64
+    - vs2015_x86
+    - vs2015_x64
+    - vs2017_x86
+    - vs2017_x64
+    - vs2019_x86
+    - vs2019_x64
+    - mingw_bundled
+  match_score_min: 20
+
+packer_detector:
+  name: detect_it_easy
+  version: "3.09"
+  binary_env: DIE_BIN
+
+edit_tools:
+  diff_match_patch: "20230430"
+  minimum_match_k_bytes: 64
+
+admissibility:
+  parser: "pefile==2024.8.26"
+  emulator: "qiling==1.4.6"
+  sandbox: "cape==2.4"

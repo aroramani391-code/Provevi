@@ -1,0 +1,13 @@
+transform_pool:
+  name: train
+  seeds: [1, 200]   # inclusive range for ProvEdit training seeds
+  edit_classes:
+    - section_injection
+    - slack_space_padding
+    - dead_code_insertion
+    - import_table_rewrite
+    - normalized_semantic_nop
+    - packer_rewrap
+  budgets_kb: [2, 8, 32, 128, 512]
+  insertion_sampling: uniform_over_admissible_offsets
+  edit_log: required

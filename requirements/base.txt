@@ -1,0 +1,19 @@
+# Core runtime dependencies (illustrative; versions mirror the manuscript's Appendix B stack)
+
+numpy==1.26.4
+pandas==2.2.2
+pyyaml==6.0.2
+tqdm==4.66.5
+click==8.1.7
+rich==13.9.2
+scipy==1.14.1
+scikit-learn==1.5.2
+networkx==3.3
+pefile==2024.8.26
+pillow==10.4.0
+pyarrow==17.0.0
+orjson==3.10.7
+jsonschema==4.23.0
+python-dateutil==2.9.0.post0
+pyzstd==0.16.1
+diff-match-patch==20230430

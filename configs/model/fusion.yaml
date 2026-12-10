@@ -1,0 +1,8 @@
+fusion:
+  within_region:
+    rule: cautious_conjunctive        # idempotent
+  function_level:
+    rule: dempster                    # see docs/provenance_spec.md for (A1)-(A3)
+  file_level:
+    vacuity_pool: normalized_weighted_sum
+  conflict_retention: true

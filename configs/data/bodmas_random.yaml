@@ -1,0 +1,16 @@
+dataset:
+  name: bodmas
+  split_protocol: random
+  source_dir: ${paths.raw}/bodmas
+  manifest: ${paths.manifests}/sha256/bodmas.sha256
+  label_file: ${paths.manifests}/splits/bodmas_labels.jsonl
+
+split:
+  ratios: {train: 0.70, validation: 0.15, test: 0.15}
+  stratify_by: label
+  seed_split: 13
+
+stats_illustrative:
+  n_malware: 57293
+  n_benign: 77142
+  n_families: 581

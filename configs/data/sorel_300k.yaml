@@ -1,0 +1,24 @@
+dataset:
+  name: sorel20m
+  split_protocol: random
+  source_dir: ${paths.raw}/sorel20m
+  manifest: ${paths.manifests}/sha256/sorel20m_300k.sha256
+  label_file: ${paths.manifests}/splits/sorel_labels.jsonl
+
+subsample:
+  size: 300000
+  stratify_by: ["first_seen_month", "tag"]
+  seed: 271
+
+tags_illustrative:
+  - adware
+  - crypto
+  - downloader
+  - dropper
+  - file_infector
+  - flooder
+  - installer
+  - packed
+  - ransomware
+  - spyware
+  - worm

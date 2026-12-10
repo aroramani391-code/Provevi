@@ -1,0 +1,24 @@
+dataset:
+  name: bodmas
+  split_protocol: temporal
+  source_dir: ${paths.raw}/bodmas
+  manifest: ${paths.manifests}/sha256/bodmas.sha256
+  label_file: ${paths.manifests}/splits/bodmas_labels.jsonl
+
+split:
+  temporal_cut: "2020-03-01"
+  test_windows:
+    - { month: "2020-03", n_test_illustrative: 4812 }
+    - { month: "2020-04", n_test_illustrative: 5106 }
+    - { month: "2020-05", n_test_illustrative: 4973 }
+    - { month: "2020-06", n_test_illustrative: 4588 }
+    - { month: "2020-07", n_test_illustrative: 4241 }
+    - { month: "2020-08", n_test_illustrative: 3967 }
+    - { month: "2020-09", n_test_illustrative: 3604 }
+  train_count_illustrative: 94318
+  validation_count_illustrative: 8826
+
+calibration:
+  source: "last_30_days_before_cut"
+  n_cal: 5000
+  rolling_monthly_samples: 500

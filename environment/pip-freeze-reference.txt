@@ -1,0 +1,34 @@
+# Reference pip freeze from a known-good training environment.
+# Regenerate with:
+#   pip freeze --exclude-editable > environment/pip-freeze-reference.txt
+# This file is for auditing; install from requirements/*.txt in day-to-day use.
+# Entries below are illustrative snapshots.
+
+accelerate==0.34.2
+click==8.1.7
+diff-match-patch==20230430
+einops==0.8.0
+jsonschema==4.23.0
+matplotlib==3.9.2
+networkx==3.3
+numpy==1.26.4
+orjson==3.10.7
+pandas==2.2.2
+pefile==2024.8.26
+pillow==10.4.0
+pyarrow==17.0.0
+pyyaml==6.0.2
+rich==13.9.2
+safetensors==0.4.5
+scikit-learn==1.5.2
+scipy==1.14.1
+seaborn==0.13.2
+torch==2.4.1+cu121
+torch-cluster==1.6.3
+torch-geometric==2.6.1
+torch-scatter==2.1.2
+torch-sparse==0.6.18
+torch-spline-conv==1.2.2
+torchaudio==2.4.1+cu121
+torchvision==0.19.1+cu121
+tqdm==4.66.5

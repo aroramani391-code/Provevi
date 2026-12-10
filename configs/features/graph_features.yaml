@@ -1,0 +1,21 @@
+graph_features:
+  edge_types: [fall_through, branch, call, containment]
+  node_features:
+    statistical_11d:
+      - n_instructions
+      - n_arithmetic_instr
+      - n_logic_instr
+      - n_control_instr
+      - n_memory_instr
+      - n_calls
+      - n_string_refs
+      - n_numeric_consts
+      - degree_in
+      - degree_out
+      - block_size_bytes
+    instruction_embedding:
+      source: palmtree_or_jtrans   # TODO: confirm with authors
+      dim: 128
+      max_tokens: 64
+  readout: concat_mean_max
+  message_passing_scope: within_region

@@ -1,0 +1,15 @@
+name: provevi
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - cudatoolkit=12.1  # if using conda-managed CUDA; otherwise use system CUDA
+  - pip:
+      - -r file:../requirements/base.txt
+      - -r file:../requirements/train-cu121.txt
+      - -r file:../requirements/analysis-tools.txt

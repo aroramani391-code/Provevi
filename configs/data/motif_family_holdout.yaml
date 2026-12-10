@@ -1,0 +1,13 @@
+dataset:
+  name: motif
+  split_protocol: family_holdout
+  source_dir: ${paths.raw}/motif
+  manifest: ${paths.manifests}/sha256/motif.sha256
+  label_file: ${paths.manifests}/splits/motif_labels.jsonl
+  family_list_file: ${paths.manifests}/family_holdout/motif_holdout_families.txt
+
+family_holdout:
+  n_total_families: 454
+  n_holdout_families: 136
+  holdout_samples_illustrative: 1118
+  seed_split: 97

@@ -1,0 +1,30 @@
+experiment:
+  name: adversarial_tiers
+  protocol: temporal
+  dataset: bodmas_temporal
+
+tiers:
+  T0:
+    description: unmodified executable
+  T1:
+    description: functionality-preserving transformations, no detector knowledge
+    pool: configs/transforms/test_pool.yaml
+  T2:
+    description: transfer attacks via surrogate detector
+    surrogate: dsmalconv_reimpl
+  T3:
+    description: adaptive white-box attacks including anti-disassembly
+    anti_disassembly_tricks:
+      - opaque_predicate
+      - overlapping_instructions
+      - jump_into_middle
+      - bogus_control_flow
+    conflict_targeted:   # new tier added in revised manuscript
+      enabled: true
+      loss: minimize_regional_conflict_kappa
+
+fgsm_byte_view:
+  perturbation_budgets_pct: [1, 10]
+
+abstention:
+  rate_pct: 10
