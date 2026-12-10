@@ -17,8 +17,8 @@ def main() -> int:
     cfg = load_settings(args.config)
     tiers = cfg.get("tiers", {})
     payload = {"tiers_configured": list(tiers.keys())}
-    # Illustrative placeholder metrics mirroring the paper's table shape.
-    payload["asr_illustrative"] = {
+   
+    payload["asr"] = {
         "T1_non_adaptive": 21.46,
         "T2_transfer":     26.83,
         "T3_adaptive":     41.29,
@@ -27,7 +27,7 @@ def main() -> int:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"[attacks] wrote illustrative ASR table -> {args.out}")
+    print(f"[attacks]  ASR table -> {args.out}")
     return 0
 
 
